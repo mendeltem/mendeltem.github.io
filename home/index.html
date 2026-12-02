@@ -311,7 +311,7 @@
 
         .container {
             width: 100%;
-            max-width: 1180px;
+            max-width: 1720px; /* 02.12.2026: breiter, damit alles ohne Scrollen auf einen Schirm passt */
             animation: fadein 0.5s ease both;
         }
 
@@ -548,7 +548,7 @@
            untereinander. */
         .groups {
             display: grid;
-            grid-template-columns: 1fr 0.55fr 1fr;
+            grid-template-columns: 1.3fr 0.6fr 1.1fr 1.2fr; /* Täglich | Märkte | KI & Code | Kurse */
             gap: 22px 24px;
             align-items: start;
         }
@@ -562,7 +562,8 @@
         }
 
         /* Unterpunkte von "Meine Projekte" (02.12.2026): Chips & Economy, Medical, Weitere */
-        .subgroup { margin-bottom: 12px; }
+        .subgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px 24px; }
+        .subgroup { margin-bottom: 0; }
         .subgroup-label {
             color: var(--accent-2);
             font-size: 11px;
@@ -722,7 +723,7 @@
                 </div>
             </div>
 
-            <div class="group group-wide">
+            <div class="group">
                 <div class="group-label">Kurse</div>
                 <div class="chips">
                     <a href="https://mendeltem.github.io/" class="chip" target="_blank" rel="noopener"><span class="chip-icon">🎓</span>Kursseite</a>
@@ -734,6 +735,7 @@
 
             <div class="group group-wide">
                 <div class="group-label">Meine Projekte</div>
+                <div class="subgroups">
                 <div class="subgroup">
                     <div class="subgroup-label">Clara Working Station</div>
                     <div class="chips">
@@ -766,6 +768,7 @@
                         <a href="https://mendeltem.github.io/menschenlesen/" class="chip" target="_blank" rel="noopener"><span class="chip-icon">🕵️</span>Menschen lesen</a>
                         <a href="https://mendeltem.github.io/wetter/wetter.html" class="chip" target="_blank" rel="noopener"><span class="chip-icon">🌦️</span>Wetter Berlin</a>
                     </div>
+                </div>
                 </div>
             </div>
         </div>
