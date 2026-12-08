@@ -294,9 +294,10 @@
             to   { transform: scale(1.06); }
         }
 
-        .bg-image {
-            animation: drift 90s ease-in-out infinite alternate;
-        }
+        /* 08.12.2026 abgeschaltet: der Dauer-Zoom zwang den Browser, Hintergrund-Blur und die
+           45 Milchglas-Flaechen (backdrop-filter) in jedem Bild neu zu rechnen, ein ganzer
+           Prozessorkern im Leerlauf. Wieder an: die naechste Zeile einkommentieren.
+        .bg-image { animation: drift 90s ease-in-out infinite alternate; } */
 
         /* Schleier: nimmt die Grundfarbe des Themes auf, darueber der
            urspruengliche Farbverlauf. Faellt das Bild aus, sieht die Seite
