@@ -481,6 +481,9 @@
             font-variant-numeric: tabular-nums;
         }
 
+        /* New York, klein oben links, Gegenstueck zu Ulan-Bator */
+        .wx-far.wx-links { right: auto; left: 16px; align-items: flex-start; }
+
         /* ---------- Suche ---------- */
         .search-box {
             display: flex;
@@ -625,9 +628,18 @@
             font-size: 18px;
         }
 
+        @media (max-width: 1340px) {
+            /* unter 1340 px reicht die Theme-Leiste bis in die oberen Ecken
+               (09.12.2026 gemessen): seitlich Platz fuer beide Zeitboxen
+               lassen, die Leiste bricht dann in zwei Zeilen um */
+            .theme-bar { padding-inline: 120px; }
+        }
+
         @media (max-width: 900px) {
             /* oben rechts sitzt auf schmalen Schirmen die Theme-Leiste */
+            .theme-bar { padding-inline: 0; }
             .wx-far { top: auto; bottom: 12px; right: 12px; }
+            .wx-far.wx-links { right: auto; left: 12px; }
             /* zu schmal fuer vier Streifen: die Gruppen wieder untereinander */
             .groups { grid-template-columns: 1fr; }
         }
@@ -652,6 +664,10 @@
         <div>Ulan-Bator</div>
         <div class="wx-far-line" id="wxFarTime">–:–</div>
         <div class="wx-far-line" id="wxFarWx"></div>
+    </aside>
+    <aside class="wx-far wx-links" id="tzLeft">
+        <div>New York</div>
+        <div class="wx-far-line" id="tzLeftTime">–:–</div>
     </aside>
 
     <div class="container">
@@ -791,6 +807,7 @@
         const hintBoxEl = document.getElementById('searchHint');
         const hintEl = document.getElementById('hint');
         const farTimeEl = document.getElementById('wxFarTime');
+        const leftTimeEl = document.getElementById('tzLeftTime');
         const farWxEl = document.getElementById('wxFarWx');
         const wxEl = document.getElementById('wx');
         const bgBase = document.getElementById('bgBase');
@@ -962,6 +979,7 @@
         // der Browser mit. Wer die Stadt wechselt, muss auch die Koordinaten
         // in wxUrl anpassen.
         const farTz = 'Asia/Ulaanbaatar';   // Westmongolien waere 'Asia/Hovd'
+        const leftTz = 'America/New_York';  // links oben; andere Stadt: hier und den Namen im <aside id="tzLeft">
         const isoDay = { year: 'numeric', month: '2-digit', day: '2-digit' };
 
         function update() {
@@ -975,6 +993,9 @@
             const there = now.toLocaleDateString('en-CA', Object.assign({ timeZone: farTz }, isoDay));
             farTimeEl.textContent = now.toLocaleTimeString('de-DE', { timeZone: farTz, hour: '2-digit', minute: '2-digit' })
                 + (there > here ? ' morgen' : there < here ? ' gestern' : '');
+            const left = now.toLocaleDateString('en-CA', Object.assign({ timeZone: leftTz }, isoDay));
+            leftTimeEl.textContent = now.toLocaleTimeString('de-DE', { timeZone: leftTz, hour: '2-digit', minute: '2-digit' })
+                + (left > here ? ' morgen' : left < here ? ' gestern' : '');
 
             themeByClock();
         }
